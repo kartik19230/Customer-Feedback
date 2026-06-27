@@ -1,4 +1,4 @@
-package com.kk.config;
+package com.kk.Controller;
 
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -40,8 +40,9 @@ public class AuthController {
 		}
 		
 		User user = service.registerUser(dto);
-				
-		return "login";
+		
+		model.addAttribute("loginDTO", new LoginDTO()); 
+	    return "login"; // returns login.jsp
 	}
 	
 	@GetMapping("/loginIfRegister")
@@ -52,13 +53,11 @@ public class AuthController {
 	}
 
 	@PostMapping("/login")
-	public String login(@Valid @ModelAttribute("loginDTO") LoginDTO dto,BindingResult result,HttpSession session,Model model) {
+	public String login(@Valid @ModelAttribute("loginDTO") LoginDTO dto,BindingResult result,HttpSession session) {
 		
 		if (result.hasErrors()) {
 			return "login";
 		}
-		
-		model.addAttribute("loginDTO",new LoginDTO());
 
 		User user = service.authenticate(dto);
 		
@@ -71,7 +70,7 @@ public class AuthController {
 		
 		session.setAttribute("user", user);
 		
-		return "redirect:/user/dashboard";
+		return "redirect:/user/feedback-form";
 
 	}
 }
